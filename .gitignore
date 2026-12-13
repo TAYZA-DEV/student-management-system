@@ -15,15 +15,15 @@ db.sqlite3
 db.sqlite3-journal
 
 # Environment Variables
-.env 
+.env
 .env.*
 
 # IDE
 .vscode/
 .idea/
 
-# OS 
+# OS
 .DS_Store
-Thumbs.db 
+Thumbs.db
 
 *.save
