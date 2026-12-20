@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from students.models import Student
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
@@ -48,3 +48,16 @@ def home(request):
     }
     return render(request, 'students/home.html', context)
 
+def student_list(request):
+    students = Student.objects.all()
+    context = {
+        'students': students
+    }
+    return render(request, 'students/student_list.html', context)
+
+def student_detail(request, student_id):
+    student = get_object_or_404(Student, id=student_id)
+    context = {
+        'student': student
+    }
+    return render(request, 'students/student_detail.html', context)

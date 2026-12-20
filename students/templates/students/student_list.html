@@ -1,0 +1,20 @@
+<!Doctype html>
+<html lang="en">
+    <head>
+        <title>Student List</title>
+    </head>
+    <body>
+        <h3>Students List:</h3>
+        <ul>
+            {% for student in students %}
+                <li>
+                    Name: <a href="{% url 'student_detail' student.id %}">{{ student.name }}</a> |
+                    Age: {{ student.age }} |
+                    Email: {{ student.email }}
+                </li>
+            {% empty %}
+                <li>No students available yet.</li>
+            {% endfor %}
+        </ul>
+    </body>
+</html>
