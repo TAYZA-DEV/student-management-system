@@ -20,15 +20,24 @@ def home(request):
             error = 'Name is required.'
             is_valid = False
 
-        elif not age or not age.isdigit() or int(age)<= 0:
-            error = 'Age must be a positive integer.'
+        elif not age:
+            error = 'Age is required.'
             is_valid = False
-
-        try:
-            validate_email(email)
-        except ValidationError:
-            error = 'Invalid email address.'
+        elif not age.isdigit():
+            error = 'Age must be a positive number.'
             is_valid = False
+        elif int(age) <= 0:
+            error = 'Age must be greater than zero.'
+            is_valid = False
+        elif not email:
+            error = 'Emial is required.'
+            is_valid = False
+        else:    
+            try:
+                validate_email(email)
+            except ValidationError:
+                error = 'Invalid email address.'
+                is_valid = False
             
         if is_valid:
             student = Student(
@@ -80,15 +89,16 @@ def student_update(request, student_id):
         elif not age or not age.isdigit() or int(age)<= 0:
             error = 'Age must be a positive integer.'
             is_valid = False
+
         elif not email:
             error = 'Email is required.'
             is_valid = False
-
-        try:
-            validate_email(email)
-        except ValidationError:
-            error = 'Invalid email address'
-            is_valid = False
+        else:
+            try:
+                validate_email(email)
+            except ValidationError:
+                error = 'Invalid email address'
+                is_valid = False
             
         if is_valid:
             student.name = name
