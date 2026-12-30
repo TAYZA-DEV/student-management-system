@@ -1,7 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from students.models import Student
+
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .serializers import StudentSerializer
 
 # Learning: passing context variables (title, message, students) to the template (home.html)
 def home(request):
@@ -121,4 +126,38 @@ def student_delete(request, student_id):
         'students/student_delete.html',
         {'student': student}
     )
-    
+
+@api_view(['GET', 'POST'])
+def student_api(request):
+    if request.method == 'POST':
+        serializer = StudentSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=201)
+
+        return Response(serializer.errors, status=400)
+    students = Student.objects.all()
+    serializer = StudentSerializer(students, many=True)
+    return Response(serializer.data)
+
+@api_view(['PUT', 'PATCH'])
+def student_update_api(request, student_id):
+    student = get_object_or_404(Student, id=student_id)
+    serializer = StudentSerializer(
+        student,
+        data=request.data,
+        partial=(request.method == 'PATCH')
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=200)
+
+    return Response(serializer.errors, status=400)
+
+@api_view(['DELETE'])
+def student_delete_api(request, student_id):
+    student = get_object_or_404(Student, id=student_id)
+    student.delete()
+    return Response(status=204)
